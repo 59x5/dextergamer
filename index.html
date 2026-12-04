@@ -367,7 +367,7 @@ html[lang=ar] .days b{font-family:Cairo,Inter,sans-serif;font-size:12px;white-sp
     fetch(base + '/counter/TOTAL.json').then(r => r.ok ? r.json() : null).then(d => {
       if (!d || d.count == null) return;
       const n = parseInt(String(d.count).replace(/[^0-9]/g, ''), 10);
-      if (isFinite(n)) { if (ST.total == null) ST.total = n; renderStats(); }
+      if (isFinite(n) && (ST.total == null || n > ST.total)) { ST.total = n; renderStats(); }
     }).catch(() => {});
 
     if (me.goatcounterToken) {
@@ -375,8 +375,9 @@ html[lang=ar] .days b{font-family:Cairo,Inter,sans-serif;font-size:12px;white-sp
       const api = (path) => fetch(base + '/api/v0/' + path, { headers: { Authorization: 'Bearer ' + me.goatcounterToken } }).then(r => r.ok ? r.json() : null).catch(() => null);
       const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       const today = new Date(), from = new Date(today); from.setDate(today.getDate() - 6);
-      const q = 'start=' + ymd(from) + 'T00:00:00Z&end=' + ymd(today) + 'T23:59:59Z';
+      const q = 'start=2026-12-01T00:00:00Z&end=' + ymd(today) + 'T23:59:59Z'; // من يوم افتتاح الموقع لليوم
       (async () => { const tot = await api('stats/total?' + q); await wait(400); const loc = await api('stats/locations?' + q + '&limit=6'); await wait(400); const siz = await api('stats/sizes?' + q); return [tot, loc, siz]; })().then(([tot, loc, siz]) => {
+        if (tot && typeof tot.total === 'number') ST.total = tot.total; // المجموع الحقيقي فوراً، بدون انتظار
         if (tot && Array.isArray(tot.stats)) {
           const byDay = {}; tot.stats.forEach(x => { if (x && x.day) byDay[x.day] = (byDay[x.day] || 0) + (+x.daily || 0); });
           ST.days = []; for (let i = 6; i >= 0; i--) { const d = new Date(today); d.setDate(today.getDate() - i); ST.days.push({ date: d, n: byDay[ymd(d)] || 0 }); }
