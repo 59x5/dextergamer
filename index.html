@@ -180,7 +180,7 @@ html[lang=ar] .days b{font-family:Cairo,Inter,sans-serif;font-size:12px;white-sp
 <section class="wrap stats" id="stats" hidden>
   <div class="sbox">
     <div class="shead">
-      <div><small data-t="visits">زيارات الموقع</small><span id="demoTag" hidden style="display:inline-block;margin-top:6px;font-size:12px;color:#ffb3be;border:1px dashed rgba(255,46,77,.6);border-radius:99px;padding:2px 10px">معاينة على جهازك بس · أرقام تجريبية</span></div>
+      <div><small data-t="visits">زيارات الموقع</small><span id="demoTag" hidden style="margin-top:6px;font-size:12px;color:#ffb3be;border:1px dashed rgba(255,46,77,.6);border-radius:99px;padding:2px 10px">معاينة على جهازك بس · أرقام تجريبية</span></div>
       <div class="stat-n" id="visitCount">—</div>
     </div>
     <div class="sdetail" id="sDays" hidden>
@@ -357,7 +357,7 @@ html[lang=ar] .days b{font-family:Cairo,Inter,sans-serif;font-size:12px;white-sp
     ST.total = 1284; const t0 = new Date();
     ST.days = [12, 30, 22, 48, 35, 61, 40].map((n, i) => { const d = new Date(t0); d.setDate(t0.getDate() - (6 - i)); return { date: d, n }; });
     ST.countries = [{ id: 'IQ', n: 520 }, { id: 'SA', n: 310 }, { id: 'AE', n: 120 }, { id: 'KW', n: 80 }, { id: 'JO', n: 60 }, { id: 'EG', n: 40 }];
-    ST.mobile = 86; document.getElementById('demoTag').hidden = false; renderStats();
+    ST.mobile = 86; const dt = document.getElementById('demoTag'); dt.hidden = false; dt.style.display = 'inline-block'; renderStats();
   }
   if (me.goatcounter && /^[a-z0-9-]+$/.test(me.goatcounter) && live) {
     const base = 'https://' + me.goatcounter + '.goatcounter.com';
