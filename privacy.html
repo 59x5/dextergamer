@@ -55,6 +55,21 @@
   ul { margin: 0 0 14px; padding-left: 22px; }
   li { margin-bottom: 4px; }
   a { color: #ff6b66; }
+  a.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin: 0 0 22px;
+    padding: 8px 16px;
+    border: 1px solid #3a2228;
+    border-radius: 999px;
+    background: rgba(17,17,20,.8);
+    color: #e6e6e6;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  a.back:hover, a.back:focus-visible { border-color: #e53935; color: #ffffff; outline: none; }
   .contact {
     background: #17171a;
     border: 1px solid #26262b;
@@ -79,6 +94,7 @@
 </header>
 
 <main>
+  <a class="back" id="back" href="games.html"><span aria-hidden="true">&larr;</span> Back</a>
   <h1>Privacy Policy</h1>
   <p class="updated">Last updated: December 7, 2026</p>
 
@@ -130,5 +146,18 @@
   &copy; 2026 Dexter Gamer. All rights reserved.
 </footer>
 
+<script>
+  // Back button: return to the page the visitor came from; if there is none, open the Games page.
+  (function () {
+    var b = document.getElementById('back');
+    if (!b) return;
+    if (/(^|\.)dextergamer\.com$|\.github\.io$/.test(location.hostname)) b.setAttribute('href', 'games');
+    b.addEventListener('click', function (e) {
+      var same = false;
+      try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (_) {}
+      if (same && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+  })();
+</script>
 </body>
 </html>
