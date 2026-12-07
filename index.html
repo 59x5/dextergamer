@@ -8,7 +8,7 @@
 <meta name="description" content="DEXTER GAMER — كل حساباتي بمكان واحد: انستغرام، تيك توك، يوتيوب، فيسبوك، كيك، إكس، ديسكورد.">
 <meta property="og:title" content="DEXTER GAMER">
 <meta property="og:description" content="كل حساباتي بمكان واحد 🎮">
-<meta name="theme-color" content="#08080a">
+<meta name="theme-color" content="#420c15">
 <link rel="preconnect" href="https://dextergamer.goatcounter.com" crossorigin>
 <link rel="dns-prefetch" href="https://dextergamer.goatcounter.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,12 +18,12 @@
 /* VOICE: a gaming creator's calling card — dark, cinematic, confident.
    IDEA: a streamer's stage at night: one red key light on the creator.
    PICTURE: the portrait frame lit in red, beside the name and the account buttons.
-   COLOUR and TYPE: near-black #08080a, red #ff2e4d accent, white ink; Inter 900 + Cairo for Arabic, mono for small labels.
+   COLOUR and TYPE: red-to-black #420c15 → #10070a, red #ff2e4d accent, white ink; Inter 900 + Cairo for Arabic, mono for small labels.
    LAYOUT: name and buttons left, portrait right; stacks to one column on phones. */
-:root{color-scheme:dark;--bg:#08080a;--panel:#111114;--line:#232329;--ink:#f4f4f6;--mute:#8b8b95;--red:#ff2e4d}
+:root{color-scheme:dark;--bg:#10070a;--panel:#111114;--line:#3d1f26;--ink:#f4f4f6;--mute:#8b8b95;--red:#ff2e4d}
 *{box-sizing:border-box;min-width:0}
-html{background:#08080a;overscroll-behavior-y:none}
-body{margin:0;background:radial-gradient(900px 500px at 75% 70px,rgba(255,46,77,.16),transparent 65%) no-repeat,radial-gradient(700px 400px at 10% 100%,rgba(255,46,77,.07),transparent 70%) no-repeat,var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip}
+html{background:#10070a}
+body{margin:0;background:linear-gradient(180deg,#420c15 0,#2e0a10 200px,rgba(46,10,16,0) 560px) no-repeat,radial-gradient(110% 340px at 50% calc(100% - 340px),rgba(255,46,77,.34),transparent) no-repeat,var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
 .ar{font-family:Cairo,Inter,sans-serif}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
@@ -386,6 +386,40 @@ html[lang=ar] .days b{font-family:Cairo,Inter,sans-serif;font-size:12px;white-sp
       el.textContent = Math.round(total*e).toLocaleString('en-US'); if (p<1) requestAnimationFrame(step); };
     requestAnimationFrame(step); }
 }
+</script>
+<script>
+  // روابط نظيفة على الموقع الحقيقي: /games بدل /games.html
+  {
+    const real = /(^|\.)dextergamer\.com$|\.github\.io$/.test(location.hostname);
+    if (real) {
+      document.querySelectorAll('a[href$=".html"]').forEach(a => {
+        const h = a.getAttribute('href');
+        if (/^[a-z0-9-]+\.html$/.test(h) && h !== 'index.html') a.setAttribute('href', h.slice(0, -5));
+      });
+      try {
+        const clean = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+        if (clean !== location.pathname) history.replaceState(null, '', clean + location.search + location.hash);
+      } catch (_) {}
+    }
+  }
+  // حماية: ببعض إصدارات الآيفون المتصفح ينزل لتحت نهاية الصفحة ويبقى فراغ أسود. إذا صار، نرجّع الصفحة لنهايتها الحقيقية.
+  {
+    let touching = false, timer = 0;
+    const fix = () => {
+      if (touching) return;
+      const vv = window.visualViewport;
+      if (vv && Math.abs(vv.scale - 1) > 0.01) return;
+      const y = window.scrollY || 0;
+      const gap = window.innerHeight - document.body.getBoundingClientRect().bottom;
+      if (y > 0 && gap > 60) window.scrollTo(0, Math.max(0, y - gap));
+    };
+    const later = () => { clearTimeout(timer); timer = setTimeout(fix, 180); };
+    addEventListener('scroll', later, { passive: true });
+    addEventListener('touchstart', () => { touching = true; }, { passive: true });
+    addEventListener('touchend', () => { touching = false; later(); }, { passive: true });
+    addEventListener('touchcancel', () => { touching = false; later(); }, { passive: true });
+    addEventListener('pageshow', later);
+  }
 </script>
 </body>
 </html>
