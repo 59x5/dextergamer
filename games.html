@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="logo.jpg">
+<title>DEXTER GAMER — قسم الألعاب</title>
+<meta name="description" content="DEXTER GAMER — قسم الألعاب: روابط التحميل من المتاجر الرسمية: Google Play و App Store.">
+<meta property="og:title" content="DEXTER GAMER — Games">
+<meta name="theme-color" content="#08080a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: same stage as the home page — dark, cinematic, one red key light.
+   IDEA: a game shelf: each game is a card with its official store buttons.
+   PICTURE: the cards themselves.
+   COLOUR and TYPE: near-black #08080a, red #ff2e4d, white ink; Inter 900 + Cairo.
+   LAYOUT: header, back link, title, grid of cards; one column on phones. */
+:root{color-scheme:dark;--bg:#08080a;--panel:#111114;--line:#232329;--ink:#f4f4f6;--mute:#8b8b95;--red:#ff2e4d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+html[lang=ar] body{font-family:Cairo,Inter,-apple-system,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 75% 0%,rgba(255,46,77,.16),transparent 65%),radial-gradient(700px 400px at 10% 100%,rgba(255,46,77,.07),transparent 70%)}
+a{color:inherit;text-decoration:none}
+.wrap{position:relative;max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:60px;height:60px;border-radius:14px;border:2px solid var(--red);overflow:hidden;display:grid;place-items:center;font:900 22px Inter,sans-serif;background:var(--red);box-shadow:0 0 24px rgba(255,46,77,.45)}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand b{display:block;font:800 15px/1.1 Inter,sans-serif}
+.brand small{color:var(--mute);font-size:13px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(17,17,20,.7)}
+.lang button{font:inherit;font-size:13px;font-weight:700;color:var(--mute);background:none;border:0;border-radius:999px;padding:6px 14px;min-height:34px;cursor:pointer;transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--red);color:#fff}
+.lang button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+main.wrap{padding-top:clamp(12px,3vw,32px);padding-bottom:clamp(40px,6vw,72px)}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(17,17,20,.8);color:#d6d6dc;font-size:14px;transition:border-color .2s,color .2s}
+.back:hover,.back:focus-visible{border-color:var(--red);color:#fff;outline:none}
+[dir=rtl] .back .arw{transform:scaleX(-1)}
+.back .arw{display:inline-block}
+h1{margin:22px 0 8px;font-size:clamp(36px,7vw,64px);line-height:1.1;font-weight:900;letter-spacing:-.03em;text-wrap:balance}
+html[lang=ar] h1{letter-spacing:0}
+h1 .r{color:var(--red)}
+.lead{margin:0 0 26px;color:var(--mute);max-width:60ch}
+
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.game{display:flex;flex-direction:column;gap:14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#141418,#0e0e11);transition:border-color .2s}
+.game:hover{border-color:rgba(255,46,77,.5)}
+.gtop{display:flex;align-items:center;gap:14px}
+.gicon{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font:900 24px Inter,sans-serif;color:#fff;background:linear-gradient(140deg,var(--red),#5a1020);box-shadow:0 8px 20px -8px rgba(255,46,77,.6)}
+.gtop b{display:block;font-size:18px;font-weight:800;line-height:1.25}
+.gtop small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.gbtns{display:flex;gap:8px;flex-wrap:wrap}
+.gbtn{flex:1 1 130px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:#0b0b0e;font:700 14px Inter,sans-serif;transition:border-color .2s,transform .2s}
+.gbtn:hover,.gbtn:focus-visible{border-color:var(--red);transform:translateY(-2px);outline:none}
+.gbtn svg{width:18px;height:18px;flex:none}
+.gbtn small{display:block;font-size:11px;font-weight:400;color:var(--mute);line-height:1.2}
+html[lang=ar] .gbtn small{font-family:Cairo,Inter,sans-serif}
+.gbtn span{display:block;line-height:1.15;text-align:start}
+.empty{padding:40px 20px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:22px;margin-bottom:6px}
+
+.privacy{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:22px;padding:10px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(17,17,20,.8);color:#e9e9ee;font-size:15px;font-weight:700;transition:border-color .2s,transform .2s}
+.privacy:hover,.privacy:focus-visible{border-color:var(--red);transform:translateY(-2px);outline:none}
+.privacy svg{width:20px;height:20px;flex:none;color:var(--red)}
+.foot{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="index.html" data-home>
+    <div class="logo" id="logo">D</div>
+    <div><b>DEXTER GAMER</b><small data-t="sub">قسم الألعاب</small></div>
+  </a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ar" aria-pressed="true">عربي</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</header>
+
+<main class="wrap">
+  <a class="back" href="index.html" data-home><span class="arw">←</span><span data-t="back">رجوع للصفحة الرئيسية</span></a>
+  <h1><span class="r" data-t="hA">قسم</span> <span data-t="hB">الألعاب</span></h1>
+  <p class="lead" data-t="lead">اختار اللعبة واضغط على المتجر المناسب لجهازك. كل الروابط تودّيك للمتجر الرسمي.</p>
+  <div class="ggrid" id="ggrid"></div>
+  <div class="empty" id="empty" hidden><b data-t="soon">قريباً</b><span data-t="soonSub">الألعاب راح تنضاف هنا.</span></div>
+  <a class="privacy" href="privacy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-t="privacy">سياسة الخصوصية</span></a>
+</main>
+
+<footer class="wrap"><div class="foot"><bdi dir="ltr">© 2026 DEXTER GAMER</bdi> · <span data-t="rights">جميع الحقوق محفوظة</span></div></footer>
+
+<script>
+{
+  // ===== ألعابك: عدّل هنا =====
+  // لكل لعبة: الاسم بالعربي والإنگليزي + وصف قصير + روابط المتجر الرسمية.
+  // اترك الرابط فارغ "" إذا اللعبة مو موجودة بذاك المتجر.
+  const games = [
+    // مثال (شيل // من بداية السطرين وعدّل المعلومات):
+    // { name: "اسم اللعبة", nameEn: "Game Name", desc: { ar: "وصف قصير", en: "Short description" },
+    //   play: "https://play.google.com/store/apps/details?id=...", ios: "https://apps.apple.com/app/..." },
+  ];
+  // =============================
+
+  const T = {
+    ar: { sub:"قسم الألعاب", back:"رجوع للصفحة الرئيسية", hA:"قسم", hB:"الألعاب",
+          lead:"اختار اللعبة واضغط على المتجر المناسب لجهازك. كل الروابط تودّيك للمتجر الرسمي.",
+          soon:"قريباً", soonSub:"الألعاب راح تنضاف هنا.", rights:"جميع الحقوق محفوظة", privacy:"سياسة الخصوصية",
+          getOn:"حمّلها من", availOn:"متوفرة على", title:"DEXTER GAMER — قسم الألعاب" },
+    en: { sub:"Games", back:"Back to home", hA:"Games", hB:"",
+          lead:"Pick a game and tap the store for your device. Every link goes to the official store.",
+          soon:"Coming soon", soonSub:"Games will be added here.", rights:"All rights reserved", privacy:"Privacy Policy",
+          getOn:"GET IT ON", availOn:"Download on the", title:"DEXTER GAMER — Games" }
+  };
+  let L = T.ar;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl = u => /^https:\/\//.test(String(u || '')) ? u : '';
+  const icon = {
+    play: '<svg viewBox="0 0 24 24" fill="none" stroke="#53fc18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>',
+    ios: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>'
+  };
+
+  const render = () => {
+    const ar = L === T.ar;
+    const list = games.filter(g => g && (g.name || g.nameEn) && (safeUrl(g.play) || safeUrl(g.ios)));
+    document.getElementById('empty').hidden = list.length > 0;
+    document.getElementById('ggrid').innerHTML = list.map(g => {
+      const nm = ar ? (g.name || g.nameEn) : (g.nameEn || g.name);
+      const ds = g.desc ? (ar ? g.desc.ar : g.desc.en) || '' : '';
+      const btn = (k, store) => safeUrl(g[k]) ? `<a class="gbtn" href="${esc(g[k])}" target="_blank" rel="noopener">${icon[k]}<span><small>${esc(k === 'play' ? L.getOn : L.availOn)}</small>${store}</span></a>` : '';
+      return `<article class="game"><div class="gtop"><div class="gicon">${esc(String(g.nameEn || g.name || '?').trim().charAt(0).toUpperCase())}</div><div><b>${esc(nm)}</b>${ds ? `<small>${esc(ds)}</small>` : ''}</div></div>
+        <div class="gbtns">${btn('play', 'Google Play')}${btn('ios', 'App Store')}</div></article>`;
+    }).join('');
+  };
+
+  const setLang = lang => {
+    L = T[lang] || T.ar;
+    const root = document.documentElement;
+    root.lang = lang; root.dir = lang === 'en' ? 'ltr' : 'rtl';
+    document.title = L.title;
+    document.querySelectorAll('[data-t]').forEach(n => { const v = L[n.dataset.t]; if (typeof v === 'string') n.textContent = v; });
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    render();
+    try { localStorage.setItem('lang', lang); } catch (_) {}
+  };
+  document.querySelector('.lang').addEventListener('click', e => { const b = e.target.closest('button[data-lang]'); if (b) setLang(b.dataset.lang); });
+
+  // اللوجو
+  const lg = document.getElementById('logo'), li = new Image();
+  li.src = 'logo.jpg'; li.alt = ''; li.onload = () => { lg.textContent = ''; lg.style.background = 'none'; lg.appendChild(li); };
+  // على الموقع الحقيقي، زر الرجوع يودّي للرابط النظيف
+  if (/^https?:$/.test(location.protocol)) document.querySelectorAll('[data-home]').forEach(a => a.setAttribute('href', './'));
+
+  let saved = null; try { saved = localStorage.getItem('lang'); } catch (_) {}
+  setLang(saved === 'en' ? 'en' : 'ar');
+}
+</script>
+</body>
+</html>

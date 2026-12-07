@@ -105,6 +105,20 @@ html[lang=ar] #nameEn{font-family:Cairo,Inter,sans-serif;letter-spacing:0}
     [dir=rtl] .arrow{transform:scaleX(-1)}
     [dir=rtl] .acc:hover .arrow{transform:scaleX(-1) translateX(4px)}
     </style>
+    <style>
+    .gpage{margin-bottom:12px;display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,46,77,.55);background:linear-gradient(120deg,rgba(255,46,77,.24),rgba(255,46,77,.05) 60%,#0e0e11);transition:transform .2s,box-shadow .2s}
+    .gpage:hover,.gpage:focus-visible{transform:translateY(-3px);box-shadow:0 10px 30px -10px var(--red);outline:none}
+    .gpage:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+    .gpage .ic{background:var(--red)}
+    .gpage b{font-size:19px;font-weight:800}
+    html[lang=ar] .gpage b{font-family:Cairo,Inter,sans-serif}
+    .gpage:hover .arrow{color:var(--ink)}
+    </style>
+    <a class="gpage" id="gamesLink" href="games.html">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a5 5 0 0 1 4.9 6l-.6 3a2.4 2.4 0 0 1-4.2 1L15.5 16h-7L6.9 18a2.4 2.4 0 0 1-4.2-1l-.6-3A5 5 0 0 1 7 8z"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="16" cy="11.5" r=".8" fill="currentColor"/><circle cx="18" cy="13.5" r=".8" fill="currentColor"/></svg></span>
+      <span class="meta"><b data-t="gBtn">قسم الألعاب</b></span>
+      <span class="arrow">→</span>
+    </a>
     <nav class="links" id="links" aria-label="حسابات التواصل الاجتماعي"></nav>
     <p class="sample" data-t="note">أعداد المتابعين محدّثة بتاريخ ٤ كانون الأول ٢٠٢٦.</p>
   </section>
@@ -225,13 +239,13 @@ html[lang=ar] .days b{font-family:Cairo,Inter,sans-serif;font-size:12px;white-sp
     ar: { sub:"حساباتي الرسمية", online:"متواجد الآن", kicker:"صانع محتوى", t1:"ألعاب", t2:"بث مباشر", t3:"مجموع المتابعين",
           c1:"حساب رسمي", c2:"العراق", note:"أعداد المتابعين محدّثة بتاريخ ٤ كانون الأول ٢٠٢٦.", totalLbl:"مجموع المتابعين بكل المنصات",
           rights:"جميع الحقوق محفوظة", followers:"متابع", copyHint:"اضغط لنسخ اليوزر", copied:"تم النسخ ✓", user:"اليوزر: ",
-          platforms:n=>n+" منصات", white:"اللاعب", red:me.nameAr, title:"DEXTER GAMER — حساباتي الرسمية", nav:"حسابات التواصل الاجتماعي",
+          platforms:n=>n+" منصات", white:"اللاعب", red:me.nameAr, title:"DEXTER GAMER — حساباتي الرسمية", nav:"حسابات التواصل الاجتماعي", gBtn:"قسم الألعاب",
           visits:"زيارات الموقع", last7:"آخر ٧ أيام",
           dayNames:["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"] },
     en: { sub:"Official accounts", online:"Online now", kicker:"Content Creator", t1:"Gaming", t2:"Live streams", t3:"Total followers",
           c1:"Verified creator", c2:"Iraq", note:"Follower counts updated Dec 4, 2026.", totalLbl:"Total followers across all platforms",
           rights:"All rights reserved", followers:"followers", copyHint:"Tap to copy username", copied:"Copied ✓", user:"Username: ",
-          platforms:n=>n+" platforms", white:me.nameEn, red:"GAMER", title:"DEXTER GAMER — Official Links", nav:"Social media accounts",
+          platforms:n=>n+" platforms", white:me.nameEn, red:"GAMER", title:"DEXTER GAMER — Official Links", nav:"Social media accounts", gBtn:"Games",
           visits:"Site visits", last7:"Last 7 days",
           dayNames:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"] }
   };
