@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="logo.jpg">
-<title>DEXTER GAMER — حساباتي الرسمية</title>
+<title>DEXTER GAMER — الموقع الرسمي</title>
 <meta name="description" content="DEXTER GAMER · Official Website — الموقع الرسمي: يوتيوب، تيك توك، انستغرام، فيسبوك، كيك، إكس، ديسكورد وقسم الألعاب.">
 <meta property="og:title" content="DEXTER GAMER">
 <meta property="og:description" content="Official Website">
@@ -211,12 +211,12 @@ html[lang=ar] .days b{font-family:Cairo,Inter,sans-serif;font-size:12px;white-sp
   const accounts = [
     {name:"YouTube",   ar:"يوتيوب",   url:"https://www.youtube.com/@59x5", followers:818, color:"#ff0033", icon:"yt",
      app:{android:"intent://www.youtube.com/@59x5#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=https%3A%2F%2Fwww.youtube.com%2F%4059x5;end", ios:"youtube://www.youtube.com/@59x5"}},
-    {name:"TikTok",    ar:"تيك توك",  url:"https://www.tiktok.com/@59x5",  followers:32400, color:"#25f4ee", icon:"tt"},
-    {name:"Instagram", ar:"انستغرام", url:"https://instagram.com/xx_2", followers:966151, color:"#e1306c", icon:"ig"},
     {name:"Facebook",  ar:"فيسبوك",   url:"https://www.facebook.com/59x55", followers:50, color:"#1877f2", icon:"fb",
      app:{android:"intent://www.facebook.com/59x55#Intent;scheme=https;package=com.facebook.katana;S.browser_fallback_url=https%3A%2F%2Fwww.facebook.com%2F59x55;end", ios:"fb://facewebmodal/f?href=https%3A%2F%2Fwww.facebook.com%2F59x55"}},
-    {name:"Kick",      ar:"كيك",      url:"https://kick.com/59x5", followers:2, color:"#53fc18", icon:"kk"},
+    {name:"Instagram", ar:"انستغرام", url:"https://instagram.com/xx_2", followers:966151, color:"#e1306c", icon:"ig"},
+    {name:"TikTok",    ar:"تيك توك",  url:"https://www.tiktok.com/@59x5",  followers:32400, color:"#25f4ee", icon:"tt"},
     {name:"X",         ar:"إكس",      url:"https://x.com/59x55", followers:null, handle:"@59x55", color:"#ffffff", icon:"x"},
+    {name:"Kick",      ar:"كيك",      url:"https://kick.com/59x5", followers:2, color:"#53fc18", icon:"kk"},
     {name:"Discord",   ar:"ديسكورد",  copy:"59x5", followers:0, color:"#5865f2", icon:"dc"}
   ];
   // =============================
@@ -238,13 +238,13 @@ html[lang=ar] .days b{font-family:Cairo,Inter,sans-serif;font-size:12px;white-sp
     ar: { sub:"الموقع الرسمي", online:"متواجد الآن", kicker:"صانع محتوى", t1:"ألعاب", t2:"بث مباشر", t3:"مجموع المتابعين",
           c1:"حساب رسمي", c2:"العراق", note:"أعداد المتابعين محدّثة بتاريخ ٤ كانون الأول ٢٠٢٦.", totalLbl:"مجموع المتابعين بكل المنصات",
           rights:"جميع الحقوق محفوظة", followers:"متابع", copyHint:"اضغط لنسخ اليوزر", copied:"تم النسخ ✓", user:"اليوزر: ",
-          platforms:n=>n+" منصات", white:"اللاعب", red:me.nameAr, title:"DEXTER GAMER — حساباتي الرسمية", nav:"حسابات التواصل الاجتماعي", gBtn:"قسم الألعاب",
+          platforms:n=>n+" منصات", white:"اللاعب", red:me.nameAr, title:"DEXTER GAMER — الموقع الرسمي", nav:"حسابات التواصل الاجتماعي", gBtn:"قسم الألعاب",
           visits:"زيارات الموقع", last7:"آخر ٧ أيام",
           dayNames:["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"] },
     en: { sub:"Official Website", online:"Online now", kicker:"Content Creator", t1:"Gaming", t2:"Live streams", t3:"Total followers",
           c1:"Verified creator", c2:"Iraq", note:"Follower counts updated Dec 4, 2026.", totalLbl:"Total followers across all platforms",
           rights:"All rights reserved", followers:"followers", copyHint:"Tap to copy username", copied:"Copied ✓", user:"Username: ",
-          platforms:n=>n+" platforms", white:me.nameEn, red:"GAMER", title:"DEXTER GAMER — Official Links", nav:"Social media accounts", gBtn:"Games",
+          platforms:n=>n+" platforms", white:me.nameEn, red:"GAMER", title:"DEXTER GAMER — Official Website", nav:"Social media accounts", gBtn:"Games",
           visits:"Site visits", last7:"Last 7 days",
           dayNames:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"] }
   };
@@ -317,14 +317,18 @@ html[lang=ar] .days b{font-family:Cairo,Inter,sans-serif;font-size:12px;white-sp
 
   // ===== إحصائيات الزوار (GoatCounter) =====
   const ST = { total: null, days: null };
+  // الأيام تنحسب بتوقيت بغداد (UTC+3، العراق ما بيه توقيت صيفي) لكل الزوار، حتى لو الزائر ببلد ثاني
+  const bDay = (off = 0) => new Date(Date.now() + 3 * 3600e3 + off * 864e5).toISOString().slice(0, 10);
+  const dow = s => new Date(s + 'T00:00:00Z').getUTCDay();
+  const num = v => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n >= 0 ? n : 0; };
   const renderStats = () => {
     if (ST.total == null || ST.total <= 0) return;
     document.getElementById('visitCount').textContent = ST.total.toLocaleString('en-US');
     document.getElementById('stats').hidden = false;
     if (ST.days && ST.days.length) {
       const max = Math.max(1, ...ST.days.map(d => d.n));
-      document.getElementById('bars').innerHTML = ST.days.map(d => `<div class="bar"><i>${d.n}</i><span style="height:${Math.max(2, d.n / max * 82)}%"></span></div>`).join('');
-      document.getElementById('days').innerHTML = ST.days.map(d => `<b>${esc(L.dayNames[d.date.getDay()])}</b>`).join('');
+      document.getElementById('bars').innerHTML = ST.days.map(d => `<div class="bar"><i>${num(d.n)}</i><span style="height:${Math.max(2, d.n / max * 82)}%"></span></div>`).join('');
+      document.getElementById('days').innerHTML = ST.days.map(d => `<b>${esc(L.dayNames[dow(d.d)])}</b>`).join('');
       document.getElementById('sDays').hidden = false;
     }
   };
@@ -332,8 +336,8 @@ html[lang=ar] .days b{font-family:Cairo,Inter,sans-serif;font-size:12px;white-sp
 
   const live = !/^(localhost|127\.|file:)/.test(location.hostname || 'file:');
   if (!live) { // معاينة لما تفتح الملف من جهازك بس، الزوار ما يشوفونها أبداً
-    ST.total = 1284; const t0 = new Date();
-    ST.days = [12, 30, 22, 48, 35, 61, 40].map((n, i) => { const d = new Date(t0); d.setDate(t0.getDate() - (6 - i)); return { date: d, n }; });
+    ST.total = 1284;
+    ST.days = [12, 30, 22, 48, 35, 61, 40].map((n, i) => ({ d: bDay(i - 6), n }));
     const dt = document.getElementById('demoTag'); dt.hidden = false; dt.style.display = 'inline-block'; renderStats();
   }
   if (me.goatcounter && /^[a-z0-9-]+$/.test(me.goatcounter) && live) {
@@ -351,26 +355,27 @@ html[lang=ar] .days b{font-family:Cairo,Inter,sans-serif;font-size:12px;white-sp
       const H = { headers: { Authorization: 'Bearer ' + me.goatcounterToken } };
       const once = (path) => fetch(base + '/api/v0/' + path, H).then(r => r.ok ? r.json() : null).catch(() => null);
       const api = (path) => once(path).then(j => j || new Promise(r => setTimeout(r, 1200)).then(() => once(path)));
-      const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-      const today = new Date();
-      const q = 'start=2026-12-01T00:00:00Z&end=' + ymd(today) + 'T23:59:59Z'; // من يوم افتتاح الموقع لليوم
-      const KEY = 'dx_stats_v2';
-      const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ total: ST.total, days: ST.days && ST.days.map(d => ({ d: ymd(d.date), n: d.n })) })); } catch (_) {} };
+      const q = 'start=2026-12-01T00:00:00Z&end=' + bDay(0) + 'T23:59:59Z'; // من يوم افتتاح الموقع لليوم
+      const KEY = 'dx_stats_v3';
+      try { localStorage.removeItem('dx_stats_v2'); } catch (_) {}
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ total: ST.total, days: ST.days })); } catch (_) {} };
       // ١) اعرض آخر أرقام محفوظة فوراً (للزيارات المتكررة)
       try {
+        // نتأكد إن المحفوظ أرقام وتواريخ صحيحة قبل ما نعرضه، وأي شي غريب نتجاهله
         const c = JSON.parse(localStorage.getItem(KEY) || 'null');
-        if (c && c.total > 0) {
-          ST.total = c.total;
-          if (Array.isArray(c.days)) ST.days = c.days.map(x => ({ date: new Date(x.d + 'T12:00:00'), n: x.n }));
+        if (c && num(c.total) > 0) {
+          ST.total = num(c.total);
+          if (Array.isArray(c.days) && c.days.length === 7 && c.days.every(x => x && /^\d{4}-\d{2}-\d{2}$/.test(x.d)))
+            ST.days = c.days.map(x => ({ d: x.d, n: num(x.n) }));
           renderStats();
         }
       } catch (_) {}
       // ٢) جيب الأرقام الجديدة: المجموع وآخر ٧ أيام
       api('stats/total?' + q).then(tot => {
-        if (tot && typeof tot.total === 'number') ST.total = tot.total;
+        if (tot && typeof tot.total === 'number') ST.total = num(tot.total);
         if (tot && Array.isArray(tot.stats)) {
-          const byDay = {}; tot.stats.forEach(x => { if (x && x.day) byDay[x.day] = (byDay[x.day] || 0) + (+x.daily || 0); });
-          ST.days = []; for (let i = 6; i >= 0; i--) { const d = new Date(today); d.setDate(today.getDate() - i); ST.days.push({ date: d, n: byDay[ymd(d)] || 0 }); }
+          const byDay = {}; tot.stats.forEach(x => { if (x && x.day) { const k = String(x.day).slice(0, 10); byDay[k] = (byDay[k] || 0) + num(x.daily); } });
+          ST.days = []; for (let i = 6; i >= 0; i--) { const k = bDay(-i); ST.days.push({ d: k, n: byDay[k] || 0 }); }
         }
         renderStats(); save();
       }).catch(() => {});
