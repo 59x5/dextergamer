@@ -61,6 +61,25 @@ h1 .r{color:var(--red)}
 .gbtn small{display:block;font-size:11px;font-weight:400;color:var(--mute);line-height:1.2}
 html[lang=ar] .gbtn small{font-family:Cairo,Inter,sans-serif}
 .gbtn span{display:block;line-height:1.15;text-align:start}
+.feat{grid-column:1/-1;display:grid;grid-template-columns:1fr;padding:0;overflow:hidden;gap:0;border-color:rgba(255,46,77,.35);box-shadow:0 24px 60px -30px rgba(255,46,77,.55)}
+.feat:hover{border-color:rgba(255,46,77,.7)}
+.cover{position:relative;aspect-ratio:1024/500;background:#0b0b0e;overflow:hidden}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.feat:hover .cover img{transform:scale(1.03)}
+.cover::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(0deg,#0e0e11,rgba(14,14,17,0));pointer-events:none}
+.badge{position:absolute;top:12px;left:12px;z-index:1;padding:5px 12px;border-radius:999px;background:var(--red);color:#fff;font:800 12px/1.4 Inter,sans-serif;letter-spacing:.06em;box-shadow:0 6px 18px -6px rgba(255,46,77,.8)}
+html[lang=ar] .badge{font-family:Cairo,Inter,sans-serif;letter-spacing:0}
+.ginfo{position:relative;display:flex;flex-direction:column;gap:14px;padding:0 18px 18px}
+.ghead{display:flex;align-items:flex-end;gap:14px;margin-top:-36px;position:relative;z-index:1}
+.gimg{flex:none;width:80px;height:80px;border-radius:20px;border:3px solid #0e0e11;background:#0b0b0e;object-fit:cover;box-shadow:0 10px 26px -8px rgba(0,0,0,.8),0 0 0 1px rgba(255,46,77,.45)}
+.ghead b{display:block;font:900 24px/1.15 Inter,sans-serif;letter-spacing:-.01em}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chips span{padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:#c9c9d1;font-size:12px;background:rgba(255,255,255,.03)}
+.gdesc{margin:0;color:#b9b9c3;font-size:15px;line-height:1.7}
+.gbtn.pri{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 10px 24px -10px rgba(255,46,77,.8)}
+.gbtn.pri small{color:rgba(255,255,255,.85)}
+.gbtn.pri svg{stroke:#fff}
+@media(min-width:820px){.feat{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.cover{aspect-ratio:auto;min-height:100%}.cover::after{inset:0 0 0 auto;width:40%;height:auto;background:linear-gradient(270deg,#0e0e11,rgba(14,14,17,0))}[dir=rtl] .cover::after{inset:0 auto 0 0;background:linear-gradient(90deg,#0e0e11,rgba(14,14,17,0))}.ginfo{justify-content:center;padding:26px 26px 26px 6px}[dir=rtl] .ginfo{padding:26px 6px 26px 26px}.ghead{margin-top:0}.gimg{width:88px;height:88px}.ghead b{font-size:30px}}
 .empty{padding:40px 20px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--mute)}
 .empty b{display:block;color:var(--ink);font-size:22px;margin-bottom:6px}
 
@@ -96,10 +115,14 @@ html[lang=ar] .gbtn small{font-family:Cairo,Inter,sans-serif}
   // ===== ألعابك: عدّل هنا =====
   // لكل لعبة: الاسم بالعربي والإنگليزي + وصف قصير + روابط المتجر الرسمية.
   // اترك الرابط فارغ "" إذا اللعبة مو موجودة بذاك المتجر.
+  // للصور: حط ملف الغلاف والأيقونة بجنب هذا الملف واكتب اسمهم هنا.
   const games = [
-    // مثال (شيل // من بداية السطرين وعدّل المعلومات):
-    // { name: "اسم اللعبة", nameEn: "Game Name", desc: { ar: "وصف قصير", en: "Short description" },
-    //   play: "https://play.google.com/store/apps/details?id=...", ios: "https://apps.apple.com/app/..." },
+    { name: "Last Blink", nameEn: "Last Blink", isNew: true,
+      desc: { ar: "لعبة مخادعة، كل خطوة فيها فخ. لا تثق بأي شيء، وحاول تبقى حياً.",
+              en: "A tricky game where every step is a trap. Trust nothing, and try to stay alive." },
+      cover: "lastblink-cover.jpg", icon: "lastblink-icon.jpg",
+      play: "https://play.google.com/store/apps/details?id=dextergamer.lastblink",
+      ios: "https://apps.apple.com/app/id6845711116" },
   ];
   // =============================
 
@@ -107,15 +130,20 @@ html[lang=ar] .gbtn small{font-family:Cairo,Inter,sans-serif}
     ar: { sub:"قسم الألعاب", back:"رجوع للصفحة الرئيسية", hA:"قسم", hB:"الألعاب",
           lead:"اختار اللعبة واضغط على المتجر المناسب لجهازك.",
           soon:"قريباً", soonSub:"الألعاب راح تنضاف هنا.", rights:"جميع الحقوق محفوظة", privacy:"سياسة الخصوصية",
-          getOn:"حمّلها من", availOn:"متوفرة على", title:"DEXTER GAMER — قسم الألعاب" },
+          getOn:"حمّلها من", availOn:"متوفرة على", isNew:"جديد", title:"DEXTER GAMER — قسم الألعاب" },
     en: { sub:"Games", back:"Back to home", hA:"Games", hB:"",
           lead:"Pick a game and tap the store for your device.",
           soon:"Coming soon", soonSub:"Games will be added here.", rights:"All rights reserved", privacy:"Privacy Policy",
-          getOn:"GET IT ON", availOn:"Download on the", title:"DEXTER GAMER — Games" }
+          getOn:"GET IT ON", availOn:"Download on the", isNew:"NEW", title:"DEXTER GAMER — Games" }
   };
   let L = T.ar;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl = u => /^https:\/\//.test(String(u || '')) ? u : '';
+  const safeImg = f => /^[a-z0-9-]+\.(jpg|jpeg|png|webp)$/i.test(String(f || '')) ? f : '';
+  // نعرف جهاز الزائر حتى نبرز زر المتجر المناسب إله
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/.test(ua);
   const icon = {
     play: '<svg viewBox="0 0 24 24" fill="none" stroke="#53fc18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>',
     ios: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>'
@@ -128,9 +156,20 @@ html[lang=ar] .gbtn small{font-family:Cairo,Inter,sans-serif}
     document.getElementById('ggrid').innerHTML = list.map(g => {
       const nm = ar ? (g.name || g.nameEn) : (g.nameEn || g.name);
       const ds = g.desc ? (ar ? g.desc.ar : g.desc.en) || '' : '';
-      const btn = (k, store) => safeUrl(g[k]) ? `<a class="gbtn" href="${esc(g[k])}" target="_blank" rel="noopener">${icon[k]}<span><small>${esc(k === 'play' ? L.getOn : L.availOn)}</small>${store}</span></a>` : '';
-      return `<article class="game"><div class="gtop"><div class="gicon">${esc(String(g.nameEn || g.name || '?').trim().charAt(0).toUpperCase())}</div><div><b>${esc(nm)}</b>${ds ? `<small>${esc(ds)}</small>` : ''}</div></div>
-        <div class="gbtns">${btn('play', 'Google Play')}${btn('ios', 'App Store')}</div></article>`;
+      const pri = isIOS ? 'ios' : isAndroid ? 'play' : '';
+      const btn = (k, store) => safeUrl(g[k]) ? `<a class="gbtn${k === pri ? ' pri' : ''}" href="${esc(g[k])}" target="_blank" rel="noopener">${icon[k]}<span><small>${esc(k === 'play' ? L.getOn : L.availOn)}</small>${store}</span></a>` : '';
+      const btns = pri === 'ios' ? btn('ios', 'App Store') + btn('play', 'Google Play') : btn('play', 'Google Play') + btn('ios', 'App Store');
+      const plats = [safeUrl(g.play) && 'Android', safeUrl(g.ios) && 'iOS'].filter(Boolean);
+      const cov = safeImg(g.cover), ic = safeImg(g.icon);
+      const letter = esc(String(g.nameEn || g.name || '?').trim().charAt(0).toUpperCase());
+      if (cov) {
+        return `<article class="game feat"><div class="cover">${g.isNew ? `<span class="badge">${esc(L.isNew)}</span>` : ''}<img src="${esc(cov)}" alt="${esc(nm)}" width="1024" height="500" decoding="async"></div>
+          <div class="ginfo"><div class="ghead">${ic ? `<img class="gimg" src="${esc(ic)}" alt="" width="88" height="88" decoding="async">` : `<div class="gicon">${letter}</div>`}
+          <div><b dir="auto">${esc(nm)}</b><div class="chips">${plats.map(p => `<span>${p}</span>`).join('')}</div></div></div>
+          ${ds ? `<p class="gdesc">${esc(ds)}</p>` : ''}<div class="gbtns">${btns}</div></div></article>`;
+      }
+      return `<article class="game"><div class="gtop">${ic ? `<img class="gimg" src="${esc(ic)}" alt="" width="58" height="58" style="width:58px;height:58px;border-radius:16px;border:0">` : `<div class="gicon">${letter}</div>`}<div><b>${esc(nm)}</b>${ds ? `<small>${esc(ds)}</small>` : ''}</div></div>
+        <div class="gbtns">${btns}</div></article>`;
     }).join('');
   };
 
